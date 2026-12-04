@@ -1,17 +1,25 @@
-# slot_machine_fio
+# Лабораторная работа №9. Flutter: StatefulWidget и управление состоянием
 
-A new Flutter project.
+Интерактивное Flutter-приложение «Слот-машина» на базе `StatefulWidget` и `setState()` с тремя барабанами, счётчиком монет, защитой от отрицательного баланса, кнопкой сброса, вынесенным виджетом `SlotRow` и многофазной анимацией вращения.
 
-## Getting Started
+## Автор и преподаватель
 
-This project is a starting point for a Flutter application.
+- **ФИО:** Демочкин Дмитрий Александрович
+- **Группа:** ИСП-241
+- **Преподаватель:** Леонтьев Денис Александрович
 
-A few resources to get you started if this is your first Flutter project:
+## Запуск
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+git clone <[URL_вашего_репозитория](https://github.com/doxik3888/Flutter_slot/edit/main/slot_machine_fio/README.md)>
+cd slot_machine_demochkin
+flutter pub get
+flutter run -d chrome
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Что изучили
+
+- Разницу между `StatelessWidget` и `StatefulWidget` (`createState()`, объект `State` и перерисовка интерфейса через `setState()`)
+- Подключение локальных изображений в `assets/images/`, регистрацию ресурсов в `pubspec.yaml` и вынос ряда барабанов в отдельный виджет `SlotRow`
+- Управление состоянием игры: начисление монет за победу и джекпот, списание при проигрыше, блокировку вращения при 0 монет и сброс состояния
+- Асинхронную анимацию вращения барабанов с тремя фазами скорости (`Future.wait`, `Future.delayed`), проверками `mounted` и адаптивной вёрсткой (`LayoutBuilder`, `SingleChildScrollView`, `FittedBox`)
